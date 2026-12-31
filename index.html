@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, Sho2ty ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0d060a',
+            burgundy: '#1a0b12',
+            rosegold: '#e8a4b8',
+            blush: '#f7d6e0',
+            champagne: '#d4af37',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Luxury Midnight-Rose Theme */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, #2b101d 0%, #1a0b12 45%, #0d060a 100%);
+      color: #f7d6e0;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Ambient Glowing Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: #8a2c4b;
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: #d4af37;
+      bottom: -120px;
+      right: -100px;
+      opacity: 0.16;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: #e8a4b8;
+      top: 45%;
+      left: 55%;
+      opacity: 0.14;
+      animation-delay: -9s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -35px) scale(1.12); }
+    }
+
+    /* Fullscreen Fireworks & Sparkles Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(232, 164, 184, 0.22);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 18px 50px rgba(232, 164, 184, 0.18), 0 0 25px rgba(212, 175, 55, 0.12);
+      transform: translateY(-6px);
+    }
+
+    /* Shimmering Rose-Gold Text */
+    .shimmer-text {
+      background: linear-gradient(
+        110deg,
+        #f7d6e0 0%,
+        #e8a4b8 25%,
+        #d4af37 50%,
+        #f7d6e0 75%,
+        #e8a4b8 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Floating Hearts Background Container */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: #e8a4b8;
+      opacity: 0;
+      animation: riseHeart linear forwards;
+      filter: drop-shadow(0 0 8px rgba(232, 164, 184, 0.65));
+    }
+
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-115vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Shake Animation for Wrong Password */
+    .shake {
+      animation: shakeAnim 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shakeAnim {
+      10%, 90% { transform: translateX(-6px); }
+      20%, 80% { transform: translateX(8px); }
+      30%, 50%, 70% { transform: translateX(-10px); }
+      40%, 60% { transform: translateX(10px); }
+    }
+
+    /* Repeating "B7b Sho2ty" Toast */
+    #love-toast {
+      position: fixed;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px) scale(0.92);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #love-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* 3D Envelope Styles */
+    .envelope-wrapper {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 225px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #2d1220, #1f0c16);
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(232, 164, 184, 0.12);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .envelope-wrapper:hover .envelope {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Inner Letter Peek */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 82%;
+      background: linear-gradient(180deg, #fff5f8, #f7e4ec);
+      border-radius: 10px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 20px;
+      color: #5c1f36;
+      box-shadow: inset 0 0 18px rgba(232, 164, 184, 0.35);
+    }
+
+    .envelope.open .envelope-letter-peek {
+      transform: translateY(-58px);
+    }
+
+    /* Front Pocket Flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(61, 24, 42, 0.96) 50%, transparent 50.5%);
+      clip-path: polygon(0 0, 50% 54%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(54, 21, 37, 0.96) 50%, transparent 50.5%);
+      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(0deg, #351424 0%, #260e19 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 4;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* Top Flap with 3D Flip */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #42192d 0%, #2b101d 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.2s;
+      z-index: 5;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .envelope.open .envelope-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Golden Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f3d778, #d4af37 55%, #9a781c 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 18px rgba(212, 175, 55, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4a0e25;
+      z-index: 6;
+      transition: opacity 0.3s ease, transform 0.4s ease;
+    }
+
+    .envelope.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.6);
+    }
+
+    /* Envelope Front Label */
+    .envelope-label {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Vinyl Spin */
+    .vinyl-spin {
+      animation: spin 4.5s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d060a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #e8a4b8, #d4af37);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rosegold/30 selection:text-white">
+
+  <!-- Ambient Glowing Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- Fireworks & Stars Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Floating Hearts Layer -->
+  <div class="hearts-layer" id="hearts-layer"></div>
+
+  <!-- Repeating "B7b Sho2ty" Floating Toast (Every 5 Seconds) -->
+  <div id="love-toast" role="status" aria-live="polite">
+    <div class="glass-card rounded-full px-6 py-2.5 flex items-center gap-2.5 border border-champagne/50 shadow-[0_0_30px_rgba(232,164,184,0.4)] bg-[#1f0b14]/85">
+      <i class="fa-solid fa-heart text-rosegold animate-pulse text-sm"></i>
+      <span class="font-script text-2xl sm:text-3xl shimmer-text tracking-wide leading-none pt-0.5">B7b Sho2ty</span>
+      <i class="fa-solid fa-heart text-rosegold animate-pulse text-sm"></i>
+    </div>
+  </div>
+
+  <!-- ==================== 1. PASSWORD LOCK SCREEN ==================== -->
+  <div
+    id="lock-screen"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#0d060a] via-[#1a0b12] to-[#280f1c] transition-all duration-1000"
+  >
+    <div
+      id="lock-card"
+      class="glass-card w-full max-w-md rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden"
+    >
+      <!-- Decorative Corner Sparkles -->
+      <div class="absolute top-4 right-5 text-champagne/60 text-xs animate-pulse">
+        <i class="fa-solid fa-sparkles"></i>
+      </div>
+      <div class="absolute bottom-4 left-5 text-rosegold/60 text-xs animate-pulse">
+        <i class="fa-solid fa-star"></i>
+      </div>
+
+      <!-- Locked Heart Icon -->
+      <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-rosegold/25 to-champagne/20 border border-rosegold/40 flex items-center justify-center shadow-[0_0_35px_rgba(232,164,184,0.3)]">
+        <i id="lock-icon" class="fa-solid fa-heart text-3xl text-rosegold animate-pulse"></i>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.28em] text-champagne/90 mb-2">New Year's Surprise</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold shimmer-text mb-3">
+        Happy New Year, My Love
+      </h1>
+      <p class="text-sm text-blush/80 mb-7 leading-relaxed">
+        Enter our special date to unlock your surprise
+      </p>
+
+      <form id="lock-form" class="space-y-4">
+        <div class="relative">
+          <input
+            id="password-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="e.g. D/M"
+            class="w-full rounded-2xl bg-black/35 border border-rosegold/35 px-5 py-3.5 text-center text-lg tracking-widest text-white placeholder-blush/35 focus:outline-none focus:border-champagne focus:ring-2 focus:ring-rosegold/30 transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl py-3.5 px-6 font-medium text-sm tracking-wide text-[#1a0b12] bg-gradient-to-r from-blush via-rosegold to-champagne hover:brightness-110 active:scale-[0.98] transition shadow-[0_8px_25px_rgba(232,164,184,0.35)] cursor-pointer"
+        >
+          Unlock My Heart <i class="fa-solid fa-key ml-2 text-xs"></i>
+        </button>
+      </form>
+
+      <p id="lock-error" class="mt-4 text-xs text-rosegold min-h-[18px] transition-opacity duration-300 opacity-0">
+        Hint: The day we confessed to each other 💕
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WEBSITE CONTENT ==================== -->
+  <main id="main-content" class="relative z-10 opacity-0 transition-opacity duration-1000">
+
+    <!-- HERO SECTION -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-24 relative">
+      <div class="max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 glass-card text-xs tracking-[0.22em] uppercase text-champagne mb-6">
+          <i class="fa-solid fa-champagne-glasses"></i>
+          <span>Hello 2027 &bull; Forever Yours</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-4">
+          <span class="block text-blush/95 text-3xl sm:text-4xl md:text-5xl font-normal italic mb-2">
+            Happy New Year,
+          </span>
+          <span class="shimmer-text font-script text-6xl sm:text-7xl md:text-8xl font-normal tracking-wide">
+            Sho2ty
+          </span>
+        </h1>
+
+        <p class="max-w-xl mx-auto text-sm sm:text-base md:text-lg text-blush/85 font-light leading-relaxed mb-10">
+          As the clock strikes midnight and a brand new year begins, the only wish my heart knows is to spend every tomorrow loving you deeper than yesterday. You are my favorite chapter, my calm, and my brightest sparkle.
+        </p>
+
+        <!-- Live Counter: Together Since 5/12 -->
+        <div class="glass-card inline-block rounded-3xl px-6 sm:px-9 py-5 mb-10">
+          <p class="text-[11px] uppercase tracking-[0.25em] text-champagne mb-3">
+            <i class="fa-solid fa-heart text-rosegold mr-1.5"></i>
+            Together Since 5/12
+          </p>
+          <div class="grid grid-cols-4 gap-4 sm:gap-7 text-center">
+            <div>
+              <div id="cnt-days" class="font-serif text-2xl sm:text-3xl font-semibold text-white">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-blush/60 mt-1">Days</div>
+            </div>
+            <div>
+              <div id="cnt-hours" class="font-serif text-2xl sm:text-3xl font-semibold text-white">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-blush/60 mt-1">Hours</div>
+            </div>
+            <div>
+              <div id="cnt-mins" class="font-serif text-2xl sm:text-3xl font-semibold text-white">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-blush/60 mt-1">Mins</div>
+            </div>
+            <div>
+              <div id="cnt-secs" class="font-serif text-2xl sm:text-3xl font-semibold text-rosegold">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-blush/60 mt-1">Secs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#story"
+            class="rounded-full px-7 py-3 text-sm font-medium text-[#1a0b12] bg-gradient-to-r from-blush via-rosegold to-champagne hover:brightness-110 transition shadow-[0_10px_30px_rgba(232,164,184,0.3)]"
+          >
+            Our Story
+          </a>
+          <a
+            href="#letters"
+            class="glass-card rounded-full px-7 py-3 text-sm font-medium text-blush hover:text-white transition"
+          >
+            Open Your Letters <i class="fa-regular fa-envelope ml-2 text-champagne"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-blush/50 animate-bounce text-sm">
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- THE STORY OF US TIMELINE -->
+    <section id="story" class="py-24 px-6 max-w-4xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <p class="font-script text-3xl text-rosegold mb-1">Every Moment Led Me to You</p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold shimmer-text mb-4">
+          The Story of Us
+        </h2>
+        <p class="max-w-lg mx-auto text-sm text-blush/75">
+          Some people enter your life quietly, and before you even realize it, they become your favorite chapter.
+        </p>
+      </div>
+
+      <div class="relative border-l border-rosegold/30 ml-4 sm:ml-8 md:mx-auto md:border-l-0 space-y-12">
+        <!-- Center vertical line for desktop -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-rosegold/50 to-transparent"></div>
+
+        <!-- Milestone 1 -->
+        <div class="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+          <div class="md:text-right">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-champagne">Chapter One</span>
+            <h3 class="font-serif text-2xl text-white mt-1 mb-2">Before 5/12</h3>
+            <p class="text-sm text-blush/80 font-light leading-relaxed">
+              Every laugh we shared, every lingering glance, and every late-night conversation was quietly weaving our hearts together. Without even saying the words yet, you had already become the person I looked forward to most every single day.
+            </p>
+          </div>
+          <div class="hidden md:block"></div>
+          <span class="absolute left-[-7px] md:left-1/2 top-2 md:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-rosegold shadow-[0_0_15px_#e8a4b8] ring-4 ring-[#1a0b12]"></span>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+          <div class="hidden md:block"></div>
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.22em] text-champagne">December 5th &bull; The Spark</span>
+            <h3 class="font-serif text-2xl text-white mt-1 mb-2">The Day Everything Changed — 5/12</h3>
+            <p class="text-sm text-blush/80 font-light leading-relaxed">
+              The day we finally confessed what our hearts had been screaming. Suddenly, the world felt softer, brighter, and infinitely more meaningful. 5/12 became my favorite date on the calendar—the exact moment my favorite love story began.
+            </p>
+          </div>
+          <span class="absolute left-[-7px] md:left-1/2 top-2 md:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-champagne shadow-[0_0_15px_#d4af37] ring-4 ring-[#1a0b12]"></span>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+          <div class="md:text-right">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-champagne">Every Day Since</span>
+            <h3 class="font-serif text-2xl text-white mt-1 mb-2">Falling Deeper</h3>
+            <p class="text-sm text-blush/80 font-light leading-relaxed">
+              Day by day, I discovered new reasons to adore you—the warmth in your voice, your unmatched kindness, the way you turn ordinary moments into pure magic. Loving you has been the easiest and most natural thing I have ever done.
+            </p>
+          </div>
+          <div class="hidden md:block"></div>
+          <span class="absolute left-[-7px] md:left-1/2 top-2 md:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-rosegold shadow-[0_0_15px_#e8a4b8] ring-4 ring-[#1a0b12]"></span>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+          <div class="hidden md:block"></div>
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.22em] text-champagne">Tonight &amp; Beyond</span>
+            <h3 class="font-serif text-2xl text-white mt-1 mb-2">New Year's Eve &amp; Forever</h3>
+            <p class="text-sm text-blush/80 font-light leading-relaxed">
+              As 2026 fades into memory and 2027 begins, my heart is overflowing with gratitude. Here is to every sunrise, every adventure, and every tomorrow waiting for us. My only wish tonight is you—always you.
+            </p>
+          </div>
+          <span class="absolute left-[-7px] md:left-1/2 top-2 md:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-champagne shadow-[0_0_15px_#d4af37] ring-4 ring-[#1a0b12]"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- REASONS WHY I LOVE YOU SECTION -->
+    <section id="reasons" class="py-24 px-6 max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="font-script text-3xl text-rosegold mb-1">From My Heart to Yours</p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold shimmer-text mb-4">
+          12 Reasons Why I Love You
+        </h2>
+        <p class="max-w-lg mx-auto text-sm text-blush/75">
+          There are a million tiny reasons why I fell for you on 5/12—here are twelve that make every single day magical.
+        </p>
+      </div>
+
+      <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS for clean structure -->
+      </div>
+    </section>
+
+    <!-- LOVE LETTERS SECTION (CLOSED ENVELOPES) -->
+    <section id="letters" class="py-24 px-6 max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="font-script text-3xl text-rosegold mb-1">Sealed With All My Love</p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold shimmer-text mb-4">
+          6 Sealed Letters for You
+        </h2>
+        <p class="max-w-lg mx-auto text-sm text-blush/75">
+          Tap any closed envelope below to break the golden wax seal and read what my heart wants to tell you.
+        </p>
+      </div>
+
+      <div id="envelopes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12">
+        <!-- 6 Envelopes rendered via JS -->
+      </div>
+    </section>
+
+    <!-- PROMISES FOR 2027 -->
+    <section id="promises" class="py-24 px-6 max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="font-script text-3xl text-rosegold mb-1">A New Year, A Deeper Devotion</p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold shimmer-text mb-4">
+          My Promises for 2027
+        </h2>
+        <p class="max-w-lg mx-auto text-sm text-blush/75">
+          Six vows I am carrying into the new year with you—written softly, meant forever.
+        </p>
+      </div>
+
+      <div id="promises-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- OPEN WHEN... INTERACTIVE SECTION -->
+    <section id="open-when" class="py-24 px-6 max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="font-script text-3xl text-rosegold mb-1">Whenever You Need Me</p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold shimmer-text mb-4">
+          Open When...
+        </h2>
+        <p class="max-w-lg mx-auto text-sm text-blush/75">
+          Tap any mood below for a little note straight from my heart to yours.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8 reveal" id="open-when-pills">
+        <!-- Pills rendered via JS -->
+      </div>
+
+      <div id="open-when-card" class="glass-card rounded-3xl p-7 sm:p-10 text-center max-w-2xl mx-auto reveal">
+        <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-rosegold/20 border border-rosegold/40 flex items-center justify-center text-rosegold">
+          <i id="ow-icon" class="fa-solid fa-heart text-lg"></i>
+        </div>
+        <h3 id="ow-title" class="font-serif text-2xl text-white mb-3">You Need a Reminder</h3>
+        <p id="ow-text" class="text-sm sm:text-base text-blush/85 font-light leading-relaxed">
+          Tap any button above, Sho2ty, and I will be right here with the exact words you need to hear.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 px-6 text-center border-t border-rosegold/15 bg-black/20 backdrop-blur-md">
+      <div class="max-w-xl mx-auto reveal">
+        <div class="text-rosegold text-2xl mb-4">
+          <i class="fa-solid fa-heart animate-pulse"></i>
+        </div>
+        <p class="font-serif text-xl sm:text-2xl text-blush mb-2">
+          Forever &amp; Always — Yours since 5/12.
+        </p>
+        <p class="font-script text-4xl shimmer-text mb-8">
+          B7b Sho2ty ❤️
+        </p>
+        <button
+          id="celebrate-btn"
+          class="glass-card rounded-full px-7 py-3 text-sm font-medium text-champagne hover:text-white border border-champagne/40 transition cursor-pointer inline-flex items-center gap-2"
+        >
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          Bamoutt f sho2ty
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== LETTER MODAL ==================== -->
+  <div
+    id="letter-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md transition-opacity duration-300"
+  >
+    <div
+      id="letter-modal-card"
+      class="relative w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-3xl bg-gradient-to-br from-[#230e18] via-[#1a0b12] to-[#12070d] border border-champagne/40 shadow-[0_25px_70px_rgba(0,0,0,0.75)] p-7 sm:p-10 text-left transform scale-95 opacity-0 transition-all duration-400"
+    >
+      <button
+        id="close-letter-btn"
+        aria-label="Close letter"
+        class="sticky top-0 float-right w-10 h-10 rounded-full glass-card flex items-center justify-center text-blush/80 hover:text-white transition cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="font-script text-3xl text-rosegold mb-1">to sho2ty,</p>
+      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold shimmer-text mb-6">
+        Letter Title
+      </h3>
+
+      <div id="modal-body" class="space-y-4 text-sm sm:text-base text-blush/90 leading-relaxed font-light">
+        <!-- Letter Content -->
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-rosegold/20 flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-champagne/80">Yours forever,</p>
+          <p class="font-script text-3xl text-blush mt-1">Always Loving You</p>
+        </div>
+        <button
+          id="close-letter-footer-btn"
+          class="rounded-full px-5 py-2 text-xs font-medium text-[#1a0b12] bg-gradient-to-r from-blush to-rosegold hover:brightness-110 transition cursor-pointer"
+        >
+          Fold Back Envelope
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING LOOPING MUSIC PLAYER ==================== -->
+  <div
+    id="music-player"
+    class="fixed bottom-4 right-4 z-40 glass-card rounded-full pl-2 pr-3 py-2 flex items-center gap-3 shadow-[0_12px_35px_rgba(0,0,0,0.6)] border border-rosegold/35"
+  >
+    <!-- Spinning Vinyl Icon -->
+    <div
+      id="vinyl-disc"
+      class="w-10 h-10 rounded-full bg-gradient-to-br from-[#2b101d] via-[#12070c] to-[#3c1728] border border-champagne/50 flex items-center justify-center vinyl-spin vinyl-paused shrink-0"
+    >
+      <div class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-champagne to-rosegold"></div>
+    </div>
+
+    <div class="hidden sm:block pr-1">
+      <p id="song-title" class="text-xs font-medium text-blush leading-tight max-w-[140px] truncate">
+        Our Song — Loop On
+      </p>
+      <p class="text-[10px] text-champagne/80 tracking-wider">
+        <i class="fa-solid fa-repeat mr-1"></i> Endless Loop
+      </p>
+    </div>
+
+    <!-- Play/Pause Button -->
+    <button
+      id="play-pause-btn"
+      aria-label="Play or pause song"
+      class="w-9 h-9 rounded-full bg-gradient-to-r from-rosegold to-champagne text-[#1a0b12] flex items-center justify-center hover:brightness-110 transition cursor-pointer shrink-0"
+    >
+      <i id="play-pause-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+    </button>
+
+    <!-- Local Audio File Picker -->
+    <label
+      for="audio-upload"
+      title="Load your song (MP3 / Audio)"
+      class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-blush flex items-center justify-center transition cursor-pointer shrink-0"
+    >
+      <i class="fa-solid fa-music text-xs"></i>
+    </label>
+    <input id="audio-upload" type="file" accept="audio/*" class="hidden" />
+    <audio id="bg-audio" loop preload="auto"></audio>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // -------------------- DATA --------------------
+    const REASONS = [
+      {
+        icon: 'fa-face-smile-beam',
+        title: 'Your Radiant Smile',
+        text: 'One smile from you instantly erases my hardest days and turns my whole world warm and golden.'
+      },
+      {
+        icon: 'fa-microphone-lines',
+        title: 'The Sound of Your Voice',
+        text: 'Hearing your voice is my favorite melody. Even the simplest conversation with you feels like home.'
+      },
+      {
+        icon: 'fa-wand-magic-sparkles',
+        title: 'You Make Life Magical',
+        text: 'Ordinary moments become unforgettable memories simply because I get to share them with you.'
+      },
+      {
+        icon: 'fa-heart',
+        title: 'Your Pure, Kind Heart',
+        text: 'The way you care, love, and feel everything so deeply is the rarest and most beautiful thing about you.'
+      },
+      {
+        icon: 'fa-shield-heart',
+        title: 'How Safe I Feel With You',
+        text: 'With you, I can be completely myself—no masks, no fear, just pure comfort, peace, and love.'
+      },
+      {
+        icon: 'fa-star',
+        title: 'The Way You Inspire Me',
+        text: 'Loving you makes me want to be the best version of myself, every single day of this new year and beyond.'
+      },
+      {
+        icon: 'fa-moon',
+        title: 'Our Late-Night Talks',
+        text: 'I could stay up forever just talking to you under the midnight sky and still never run out of things to say.'
+      },
+      {
+        icon: 'fa-gem',
+        title: 'How Lucky I Am',
+        text: 'Out of everyone in this huge world, my heart found yours on 5/12—and I will never take that blessing for granted.'
+      },
+      {
+        icon: 'fa-eye',
+        title: 'The Way You Look at Me',
+        text: 'Whenever our eyes meet, everything noisy around me goes quiet. You make me feel like the luckiest person alive.'
+      },
+      {
+        icon: 'fa-feather',
+        title: 'Your Gentle Presence',
+        text: 'Even in silence, just knowing you are there brings a softness and calm to my soul that nothing else ever could.'
+      },
+      {
+        icon: 'fa-sun',
+        title: 'You Are My Brightest Light',
+        text: 'Even on cloudy days, a single message from you brings sunshine right back into my heart.'
+      },
+      {
+        icon: 'fa-infinity',
+        title: 'Simply Because You Are Sho2ty',
+        text: 'Every laugh, every little habit, every look in your eyes… I love all of you, endlessly and unconditionally.'
+      }
+    ];
+
+    const LETTERS = [
+      {
+        id: 'letter-1',
+        title: 'To the Girl Who Changed My Year',
+        subtitle: 'Stepping into 2027 with you',
+        paragraphs: [
+          'As this brand new year begins, I paused to think about everything I am grateful for—and your name echoed louder than anything else in my heart.',
+          'Thank you for being the brightest light of my year. Before you, days just passed by; with you, every day carries a heartbeat, a smile, and a memory worth keeping forever. Every message that made me grin at my phone and every second spent thinking of you became a treasure I will never let go of.',
+          'This year, I don’t just wish for success or happiness; I wish for more memories with you, more late-night talks, more dreams built side by side, and a thousand more reasons to remind you every single day just how deeply you are loved.'
+        ]
+      },
+      {
+        id: 'letter-2',
+        title: 'What 5/12 Means to Me',
+        subtitle: 'The date my heart came alive',
+        paragraphs: [
+          'I will never forget 5/12. That was the day the butterflies stopped hiding and our story truly began. It felt like the universe quietly whispered that everything was finally falling into place.',
+          'Since that exact moment, my days have felt softer, my nights have felt warmer, and my heart has had a permanent home. Looking back at how everything started still makes me smile like it happened five minutes ago.',
+          '5/12 isn’t just a date on the calendar—it is the anniversary of the best decision my heart ever made, and a day I will celebrate for the rest of my life.'
+        ]
+      },
+      {
+        id: 'letter-3',
+        title: 'On the Days You Doubt Yourself',
+        subtitle: 'A reminder of how breathtaking you are',
+        paragraphs: [
+          'Whenever the world feels too heavy or you start questioning your worth, I want you to come back to this letter and read every word slowly.',
+          'You are so much stronger, kinder, brighter, and more extraordinary than you give yourself credit for. I see the effort you put in, the love you give, and the beauty you carry inside and out—even on the days you feel tired or unseen.',
+          'You never have to carry anything alone anymore. On your brightest days I will celebrate beside you, and on your hardest days I will hold you close until the storm passes.'
+        ]
+      },
+      {
+        id: 'letter-4',
+        title: 'Every Little Thing I Notice',
+        subtitle: 'The details I adore about you',
+        paragraphs: [
+          'I love the big things about you, of course—your beauty, your kindness, your gorgeous smile. But I am even more obsessed with the little things that make you uniquely you.',
+          'I notice the way your tone softens when you are genuinely happy, the warmth in your voice when you laugh, the tiny moments where you care so deeply about others, and how even a simple notification from you flips my whole mood in a second.',
+          'If I spent a lifetime writing down everything I love and notice about you, Sho2ty, I would still only scratch the surface.'
+        ]
+      },
+      {
+        id: 'letter-5',
+        title: 'My Promises for the New Year',
+        subtitle: 'My vows to you for 2027',
+        paragraphs: [
+          'As we step into 2027 together, I promise to keep choosing you—not just when it is easy, but in every season we face.',
+          'I promise to listen patiently, to speak gently, to protect your heart, and to keep finding new ways to make you smile. I promise to celebrate your wins as loudly as my own and to stand firmly by your side whenever you need me.',
+          'You deserve a love that feels safe, steady, and endlessly warm—and I promise to spend every day trying to give you exactly that.'
+        ]
+      },
+      {
+        id: 'letter-6',
+        title: 'Why It Will Always Be You',
+        subtitle: 'Forever & always yours',
+        paragraphs: [
+          'If I had to live a hundred different lifetimes, I would still search for you in every single one of them. Because there is simply no one else whose laugh feels like home, whose heart feels like mine, and whose love completes me the way yours does.',
+          'You are not just someone I love—you are my favorite person, my safe haven, my best friend, and my forever wish.',
+          'No matter how many years pass, it has always been you, it is you right now, and it will always be you. Happy New Year, my love. B7b Sho2ty forever.'
+        ]
+      }
+    ];
+
+    const PROMISES = [
+      {
+        num: '01',
+        title: 'To Always Listen',
+        text: 'To hear not just your words, but the feelings behind them—with patience, care, and an open heart.'
+      },
+      {
+        num: '02',
+        title: 'To Be Your Safe Place',
+        text: 'A home where you can be completely yourself, rest when you are tired, and never feel alone.'
+      },
+      {
+        num: '03',
+        title: 'To Celebrate Your Dreams',
+        text: 'To cheer for every goal you chase and be your biggest supporter through every milestone in 2027.'
+      },
+      {
+        num: '04',
+        title: 'To Never Stop Choosing You',
+        text: 'Even on the quietest or busiest days, my heart will always reach for yours first.'
+      },
+      {
+        num: '05',
+        title: 'To Make You Smile Daily',
+        text: 'Through little surprises, sweet words, and reminding you constantly how gorgeous and adored you are.'
+      },
+      {
+        num: '06',
+        title: 'To Love You Gently & Deeply',
+        text: 'With honesty, respect, loyalty, and a devotion that only grows stronger with every passing season.'
+      }
+    ];
+
+    const OPEN_WHEN = [
+      {
+        label: 'You miss me',
+        icon: 'fa-heart',
+        title: 'When You Miss Me',
+        text: 'Close your eyes for a second and know that I am almost certainly thinking about you too. Distance or silence is only temporary—my heart is right there next to yours, counting down the moments until we talk again.'
+      },
+      {
+        label: 'You feel stressed',
+        icon: 'fa-cloud-moon',
+        title: 'When You Feel Stressed',
+        text: 'Take a deep breath, my love. You do not have to solve everything tonight. You are doing so much better than you think, and I am so proud of you. Let your shoulders drop—you are safe, loved, and supported.'
+      },
+      {
+        label: 'You are happy',
+        icon: 'fa-sparkles',
+        title: 'When You Are Happy',
+        text: 'Keep holding onto that exact feeling! Your happiness is my favorite sight in the whole world. Thank you for letting me share your brightest moments—you deserve every single ounce of joy coming your way.'
+      },
+      {
+        label: 'You can’t sleep',
+        icon: 'fa-moon',
+        title: 'When You Can’t Sleep',
+        text: 'Put your phone down softly, get cozy, and imagine me holding your hand while telling you about our next adventure together. Tonight you are deeply loved, and tomorrow is another day I get to love you.'
+      }
+    ];
+
+    // -------------------- RENDER REASONS --------------------
+    const reasonsGrid = document.getElementById('reasons-grid');
+    REASONS.forEach((reason, idx) => {
+      const card = document.createElement('div');
+      card.className = 'glass-card rounded-3xl p-6 sm:p-7 reveal';
+      card.style.transitionDelay = `${idx * 60}ms`;
+      card.innerHTML = `
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rosegold/25 to-champagne/20 border border-rosegold/30 flex items-center justify-center text-rosegold mb-5">
+          <i class="fa-solid ${reason.icon} text-lg"></i>
+        </div>
+        <h3 class="font-serif text-xl font-semibold text-white mb-2">${reason.title}</h3>
+        <p class="text-sm text-blush/80 leading-relaxed font-light">${reason.text}</p>
+      `;
+      reasonsGrid.appendChild(card);
+    });
+
+    // -------------------- RENDER ENVELOPES --------------------
+    const envelopesGrid = document.getElementById('envelopes-grid');
+    LETTERS.forEach((letter, idx) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'envelope-wrapper reveal';
+      wrapper.style.transitionDelay = `${idx * 100}ms`;
+      wrapper.innerHTML = `
+        <div class="envelope" data-letter-index="${idx}">
+          <div class="envelope-letter-peek">
+            <span class="font-script text-2xl">${letter.title}</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-bottom-flap"></div>
+          <div class="envelope-top-flap"></div>
+          <div class="wax-seal">
+            <i class="fa-solid fa-heart text-lg"></i>
+          </div>
+          <div class="envelope-label">
+            <span class="font-script text-3xl text-blush drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] tracking-wide">to sho2ty</span>
+          </div>
+        </div>
+        <p class="text-center text-xs text-champagne/80 mt-4 tracking-widest uppercase">
+          <i class="fa-regular fa-hand-pointer mr-1"></i> ${letter.subtitle}
+        </p>
+      `;
+      wrapper.addEventListener('click', () => openEnvelope(idx, wrapper.querySelector('.envelope')));
+      envelopesGrid.appendChild(wrapper);
+    });
+
+    // -------------------- RENDER PROMISES --------------------
+    const promisesGrid = document.getElementById('promises-grid');
+    PROMISES.forEach((promise, idx) => {
+      const card = document.createElement('div');
+      card.className = 'glass-card rounded-3xl p-6 sm:p-7 reveal relative overflow-hidden';
+      card.style.transitionDelay = `${idx * 70}ms`;
+      card.innerHTML = `
+        <span class="font-serif text-4xl font-bold text-champagne/25 block mb-3">${promise.num}</span>
+        <h3 class="font-serif text-xl font-semibold text-white mb-2">${promise.title}</h3>
+        <p class="text-sm text-blush/80 leading-relaxed font-light">${promise.text}</p>
+      `;
+      promisesGrid.appendChild(card);
+    });
+
+    // -------------------- RENDER OPEN WHEN... --------------------
+    const owPills = document.getElementById('open-when-pills');
+    const owIcon = document.getElementById('ow-icon');
+    const owTitle = document.getElementById('ow-title');
+    const owText = document.getElementById('ow-text');
+
+    OPEN_WHEN.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'glass-card rounded-full px-5 py-2.5 text-xs sm:text-sm text-blush hover:text-white border border-rosegold/30 hover:border-champagne transition cursor-pointer';
+      btn.textContent = `Open when ${item.label}`;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#open-when-pills button').forEach(b => {
+          b.classList.remove('bg-rosegold/25', 'border-champagne', 'text-white');
+        });
+        btn.classList.add('bg-rosegold/25', 'border-champagne', 'text-white');
+        owIcon.className = `fa-solid ${item.icon} text-lg`;
+        owTitle.textContent = item.title;
+        owText.textContent = item.text;
+        spawnHeartsBurst(6);
+      });
+      owPills.appendChild(btn);
+      if (idx === 0) btn.click();
+    });
+
+    // -------------------- LETTER MODAL LOGIC --------------------
+    const letterModal = document.getElementById('letter-modal');
+    const letterModalCard = document.getElementById('letter-modal-card');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    let activeEnvelopeEl = null;
+
+    function openEnvelope(idx, envelopeEl) {
+      activeEnvelopeEl = envelopeEl;
+      envelopeEl.classList.add('open');
+      const letter = LETTERS[idx];
+
+      modalTitle.textContent = letter.title;
+      modalBody.innerHTML = letter.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      setTimeout(() => {
+        letterModal.classList.remove('hidden');
+        letterModal.classList.add('flex');
+        requestAnimationFrame(() => {
+          letterModalCard.classList.remove('scale-95', 'opacity-0');
+          letterModalCard.classList.add('scale-100', 'opacity-100');
+        });
+      }, 420);
+    }
+
+    function closeLetterModal() {
+      letterModalCard.classList.remove('scale-100', 'opacity-100');
+      letterModalCard.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        letterModal.classList.add('hidden');
+        letterModal.classList.remove('flex');
+        if (activeEnvelopeEl) {
+          activeEnvelopeEl.classList.remove('open');
+          activeEnvelopeEl = null;
+        }
+      }, 320);
+    }
+
+    document.getElementById('close-letter-btn').addEventListener('click', closeLetterModal);
+    document.getElementById('close-letter-footer-btn').addEventListener('click', closeLetterModal);
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) closeLetterModal();
+    });
+
+    // -------------------- LIVE COUNTER (SINCE 5/12) --------------------
+    function getConfessionDate() {
+      const now = new Date();
+      let year = now.getFullYear();
+      // Dec 5 (month index 11)
+      let confession = new Date(year, 11, 5, 0, 0, 0);
+      if (confession > now) {
+        confession = new Date(year - 1, 11, 5, 0, 0, 0);
+      }
+      return confession;
+    }
+
+    const startDate = getConfessionDate();
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cnt-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cnt-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cnt-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cnt-secs').textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // -------------------- REPEATING "B7b Sho2ty" TOAST (EVERY 5s) --------------------
+    const loveToast = document.getElementById('love-toast');
+    let toastInterval = null;
+
+    function showLoveToast() {
+      loveToast.classList.add('show');
+      setTimeout(() => {
+        loveToast.classList.remove('show');
+      }, 2500);
+    }
+
+    function startLoveToastLoop() {
+      if (toastInterval) return;
+      // Show shortly after unlock, then every 5 seconds continuously
+      setTimeout(showLoveToast, 1200);
+      toastInterval = setInterval(showLoveToast, 5000);
+    }
+
+    // -------------------- MUSIC PLAYER (LOOPING) --------------------
+    const bgAudio = document.getElementById('bg-audio');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const playPauseIcon = document.getElementById('play-pause-icon');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const audioUpload = document.getElementById('audio-upload');
+    const songTitle = document.getElementById('song-title');
+
+    bgAudio.loop = true;
+
+    function setPlayingState(isPlaying) {
+      if (isPlaying) {
+        playPauseIcon.classList.remove('fa-play', 'ml-0.5');
+        playPauseIcon.classList.add('fa-pause');
+        vinylDisc.classList.remove('vinyl-paused');
+      } else {
+        playPauseIcon.classList.remove('fa-pause');
+        playPauseIcon.classList.add('fa-play', 'ml-0.5');
+        vinylDisc.classList.add('vinyl-paused');
+      }
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (!bgAudio.src) {
+        // Trigger file picker if no track is loaded yet
+        audioUpload.click();
+        return;
+      }
+      if (bgAudio.paused) {
+        bgAudio.play().then(() => setPlayingState(true)).catch(() => {});
+      } else {
+        bgAudio.pause();
+        setPlayingState(false);
+      }
+    });
+
+    audioUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      bgAudio.src = url;
+      bgAudio.loop = true;
+      songTitle.textContent = file.name.replace(/\.[^/.]+$/, '');
+      bgAudio.play().then(() => setPlayingState(true)).catch(() => {});
+    });
+
+    // -------------------- PASSWORD LOCK SCREEN --------------------
+    const lockScreen = document.getElementById('lock-screen');
+    const lockCard = document.getElementById('lock-card');
+    const lockForm = document.getElementById('lock-form');
+    const passwordInput = document.getElementById('password-input');
+    const lockError = document.getElementById('lock-error');
+    const mainContent = document.getElementById('main-content');
+
+    lockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = passwordInput.value.trim().replace(/\s+/g, '');
+      if (val === '5/12') {
+        lockError.classList.add('opacity-0');
+        lockScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+        mainContent.classList.remove('opacity-0');
+
+        // Launch celebratory burst + start toast loop + attempt autoplay
+        launchFireworkBurst(6);
+        spawnHeartsBurst(22);
+        startLoveToastLoop();
+        observeReveals();
+
+        if (bgAudio.src) {
+          bgAudio.play().then(() => setPlayingState(true)).catch(() => {});
+        }
+
+        setTimeout(() => {
+          lockScreen.style.display = 'none';
+        }, 1000);
+      } else {
+        lockError.classList.remove('opacity-0');
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake');
+      }
+    });
+
+    // -------------------- FLOATING HEARTS --------------------
+    const heartsLayer = document.getElementById('hearts-layer');
+
+    function createFloatingHeart(randomX = null) {
+      const heart = document.createElement('i');
+      const icons = ['fa-heart', 'fa-heart'];
+      heart.className = `fa-solid ${icons[0]} floating-heart`;
+      const size = 10 + Math.random() * 18;
+      heart.style.fontSize = `${size}px`;
+      heart.style.left = `${randomX !== null ? randomX : Math.random() * 100}vw`;
+      heart.style.color = Math.random() > 0.35 ? '#e8a4b8' : '#d4af37';
+      const duration = 7 + Math.random() * 7;
+      heart.style.animationDuration = `${duration}s`;
+      heartsLayer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    function spawnHeartsBurst(count = 15) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => createFloatingHeart(10 + Math.random() * 80), i * 90);
+      }
+    }
+
+    setInterval(() => createFloatingHeart(), 950);
+
+    // -------------------- FIREWORKS & STARS CANVAS --------------------
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    const stars = [];
+    const particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Initialize delicate twinkling stars
+    for (let i = 0; i < 90; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.4 + 0.3,
+        alpha: Math.random(),
+        speed: 0.008 + Math.random() * 0.018
+      });
+    }
+
+    function createFirework(x, y) {
+      const colors = ['#f7d6e0', '#e8a4b8', '#d4af37', '#fff0f5'];
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 1.6 + Math.random() * 3.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.014,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 1.5 + Math.random() * 2.2
+        });
+      }
+    }
+
+    function launchFireworkBurst(count = 4) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          createFirework(
+            width * (0.15 + Math.random() * 0.7),
+            height * (0.15 + Math.random() * 0.4)
+          );
+        }, i * 320);
+      }
+    }
+
+    document.getElementById('celebrate-btn').addEventListener('click', () => {
+      launchFireworkBurst(6);
+      spawnHeartsBurst(20);
+      showLoveToast();
+    });
+
+    // Occasional soft ambient firework
+    setInterval(() => {
+      if (Math.random() > 0.45) {
+        createFirework(
+          width * (0.12 + Math.random() * 0.76),
+          height * (0.12 + Math.random() * 0.35)
+        );
+      }
+    }, 3600);
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw stars
+      for (const s of stars) {
+        s.alpha += s.speed;
+        const a = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.65;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(247, 214, 224, ${a})`;
+        ctx.fill();
+      }
+
+      // Draw firework particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035; // gentle gravity
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // -------------------- SCROLL REVEAL --------------------
+    function observeReveals() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    window.onload = function () {
+      animate();
+    };
+  </script>
+</body>
+</html>
